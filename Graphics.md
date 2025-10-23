@@ -39,3 +39,25 @@ almost there now! reset is optional and can be passed with `U8X8_PIN_NONE` in mo
      //128 by 64 seem like fairly normal values and are what our examples use
 ***
 last up is defining wether or not to use hardware I2C/SPI. this is just a true or false value.
+***
+## FONTS
+### SetFontSize()
+this function more accurately switches between three default fonts.
+there are 3 default fonts bundled (each of varying sizes) with ESP32 that can be selected with the `setFontSize(int)` function. by default it is set to `u8g2_font_ncenB14_tr`. there is also `u8g2_font_5x7_tf`, which can be set by passing 1 through `SetFontSize()`, and `u8g2_font_ncenB08_tr`, which can be set by passing 2. if nothing is passed it will default to `u8g2_font_ncenB14_tr`.
+
+     drawText(x,y,'wow I love default font'); //x and y are dummy values
+     SetFontSize(1);
+     drawText(x,y,'now I am diffrent');
+     SetFontSize(2);
+     drawText(x,y,'oh now I'm different again!');
+
+### SetFont()
+`SetFont()` allows you to change the font to any of U8G2's basic fonts. you can also use a custom font as we will go over later. you can find all of U8G2's fonts [here](https://github.com/olikraus/u8g2/wiki/fntlist8#u8g2-font-list)
+
+    SetFont(u8g2_font_squeezed_r7_tr)
+    DrawText(x,y,'Its cramped in here')
+    SetFont(u8g2_font_sirclivethebold_tr)
+    DrawText(x,y'and now its futuristic')
+
+    
+
