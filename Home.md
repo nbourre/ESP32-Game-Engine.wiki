@@ -1,3 +1,3 @@
 Welcome to the ESP32-Game-Engine wiki!
 
-this is currently a test will make better later
+Here we will go over some of the functions you will use to build your programs!
