@@ -112,3 +112,12 @@ both just take an X position, a Y postition, a Width, and a Height.
     DrawFilledRectangle(30,30,25,25); //does this really need explaining?
 
 ***
+### DrawCircle
+`DrawCircle()` allows you to draw a circle to the screen same as the draw rectangles
+
+`DrawCirlce()` draws a filled circle instead of a hollow circle
+
+It takes a X position, a Y position, and a Radius.
+
+    DrawCirlce(x,y,r); //draws a circle
+    DrawCircle(10,10,25); //you can also pass ints as usual 
