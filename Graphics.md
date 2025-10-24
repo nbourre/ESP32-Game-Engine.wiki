@@ -50,7 +50,7 @@ there are 3 default fonts bundled (each of varying sizes) with ESP32 that can be
      drawText(x,y,'now I am diffrent');
      SetFontSize(2);
      drawText(x,y,'oh now I'm different again!');
-
+***
 ### SetFont()
 `SetFont()` allows you to change the font to any of U8G2's basic fonts. you can also use a custom font as we will go over later. you can find all of U8G2's fonts [here](https://github.com/olikraus/u8g2/wiki/fntlist8#u8g2-font-list)
 
@@ -58,6 +58,21 @@ there are 3 default fonts bundled (each of varying sizes) with ESP32 that can be
     DrawText(x,y,'Its cramped in here')
     SetFont(u8g2_font_sirclivethebold_tr)
     DrawText(x,y'and now its futuristic')
+***
+### Custom Fonts
+U8G2 can accept custom fonts in the `.bdf` format. lets go over how to get a font into the `.bdf` format.
 
-    
+1. download or create your font at an appropriate scale
+2. export as a bdf
+3. OR use bdf conv to convert to a bdf
+4. paste the data from inside the bdf file into `FontInit.h`
+
+after you do all that you can simply use `SetFont` with whatever you defined as your font name to change to your custom font!
+***
+some extra info on FontInit.h
+
+if you are tight on space on your device you can completly remove this file as it is only called in `EDGE.h`.
+***
+
+
 
