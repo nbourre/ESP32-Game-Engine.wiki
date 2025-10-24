@@ -4,8 +4,9 @@ lets go over the functions you can use to do this
 
 display config is how you setup the graphics engine so it knows how to draw stuff to the screen
 <br>it is formatted like this: <br>
-    DisplayConfig config(SSD1306, U8G2_R0, I2C_SCL, I2C_SDA, CS_PIN, DC_PIN, RST_PIN, SCREEN_WIDTH, SCREEN_HEIGHT, true);
-    //please note that this exact example is not applicable and is just a demonstration
+
+     DisplayConfig config(SSD1306, U8G2_R0, I2C_SCL, I2C_SDA, CS_PIN, DC_PIN, RST_PIN, SCREEN_WIDTH, SCREEN_HEIGHT, true);
+     //please note that this exact example is not applicable and is just a demonstration
 
 ok lets go over each part in order
 
@@ -129,3 +130,30 @@ it takes a x position, a y position, a second x position, and a second y positio
 
     DrawLine(x,y,z,a); //draws a line
     DrawLine(10,10,20,20); //you can still pass ints
+
+***
+
+## Images
+### DrawXBM
+`DrawXBM()` draws an `.xbm` file to the screen at a given position
+
+`DrawXBM()` takes a X postion, a Y position, a Width, a height, and a .XBM as defined in `BitmapInit.h`
+
+The XBM defined in `BitmapInit.h` must be a `static unsigned char` NOTE THE UNSIGNED! most converter i have found do not include the unsigned.
+
+you can have as many .XBM's as you can fit on your device in `BitmapInit.h`
+
+    //example bitmap init
+    #define EDGE_Icon_width 64
+    #define EDGE_Icon_height 64
+    static unsigned char EDGE_Icon_bits[] = {
+    0xE8, 0x17, 0x24, 0x20, 0x22, 0x40, 0xE1, 0x87, 0x22, 0x40, 0x24, 0x20, 0xE8, 0x17, }; 
+
+Width and height are defined by default in `BitmapInit.h` but you can also just pass ints
+
+    //example image load
+    renderer.drawXBM(x, y, EDGE_Icon_width, EDGE_Icon_height, EDGE_Icon_bits); //using predefined width and height
+    renderer.drawXBM(x, y, 15, 7, EDGE_Icon_bits); //passing ints
+    renderer.drawXBM(x, y, w, h, EDGE_Icon_bits); //using variables
+    renderer.drawXBM(10, 10, 15, 7, EDGE_Icon_bits); //x and y are also the same
+    
