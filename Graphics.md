@@ -54,10 +54,10 @@ there are 3 default fonts bundled (each of varying sizes) with ESP32 that can be
 ### SetFont()
 `SetFont()` allows you to change the font to any of U8G2's basic fonts. you can also use a custom font as we will go over later. you can find all of U8G2's fonts [here](https://github.com/olikraus/u8g2/wiki/fntlist8#u8g2-font-list)
 
-    SetFont(u8g2_font_squeezed_r7_tr)
-    DrawText(x,y,'Its cramped in here')
-    SetFont(u8g2_font_sirclivethebold_tr)
-    DrawText(x,y'and now its futuristic')
+    SetFont(u8g2_font_squeezed_r7_tr);
+    DrawText(x,y,'Its cramped in here');
+    SetFont(u8g2_font_sirclivethebold_tr);
+    DrawText(x,y'and now its futuristic');
 ***
 ### Custom Fonts
 U8G2 can accept custom fonts in the `.bdf` format. lets go over how to get a font into the `.bdf` format.
@@ -68,11 +68,45 @@ U8G2 can accept custom fonts in the `.bdf` format. lets go over how to get a fon
 4. paste the data from inside the bdf file into `FontInit.h`
 
 after you do all that you can simply use `SetFont` with whatever you defined as your font name to change to your custom font!
+
+for some more indepth tutorials look here
+  
+   [U8g2 custom font:tutorial with Fony: Aurduino Forms](https://forum.arduino.cc/t/u8g2-custom-font-tutorial-with-fony/686061)
+
+   [U8G2 docs](https://github.com/olikraus/u8g2/blob/master/doc/faq.txt#L255)
+
+   [BDFConv download](https://stncrn.github.io/u8g2-unifont-helper)
 ***
 some extra info on FontInit.h
 
 if you are tight on space on your device you can completly remove this file as it is only called in `EDGE.h`.
 ***
+## TEXT
+### DrawText
+`DrawText()` allows you to write text to the screen. it is fairly straight forward just taking an x value, a y value, and a string
 
+    DrawText(x,y,'man i love writing placeholder text'); //x and y can just be any int
+    DrawText(69,420,'you can also just pass funny numbers instead of variables);
+***
+### DrawTextSafe
+i have no idea how draw text safe works or what it does so ill just show you the constructor
 
+    drawTextSafe(int x, int y, const char* format, ...); 
+    //i think it might??? draw text that doesnt go off the screen but when i tried it it didnt seem to work so idk
 
+***
+
+## SHAPES
+### DrawRectangle and DrawFilledRectangle
+these two are mostly the same and do what they say on the tin
+
+both just take an X position, a Y postition, a Width, and a Height.
+
+`DrawRectangle()` draws a outline of a rectangle or a frame
+
+`DrawFilledRectangle()` draws a solid rectangle
+
+    DrawRectangle(x,y,w,h); //this draws a outline of a rectangle
+    DrawRectangle(10,10,25,25); // you can also directly pass values
+    DrawFilledRectangle(x,y,w,h); //this one does the same thing but filled
+    DrawFilledRectangle(30,30,25,25); //does this really need explaining?
