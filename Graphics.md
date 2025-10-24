@@ -110,3 +110,5 @@ both just take an X position, a Y postition, a Width, and a Height.
     DrawRectangle(10,10,25,25); // you can also directly pass values
     DrawFilledRectangle(x,y,w,h); //this one does the same thing but filled
     DrawFilledRectangle(30,30,25,25); //does this really need explaining?
+
+***
