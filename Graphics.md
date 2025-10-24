@@ -121,3 +121,11 @@ It takes a X position, a Y position, and a Radius.
 
     DrawCirlce(x,y,r); //draws a circle
     DrawCircle(10,10,25); //you can also pass ints as usual 
+***
+### DrawLine
+`DrawLine()` draws a line between 2 points
+
+it takes a x position, a y position, a second x position, and a second y position.
+
+    DrawLine(x,y,z,a); //draws a line
+    DrawLine(10,10,20,20); //you can still pass ints
